@@ -1,0 +1,250 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Dashboard - Store Management{% endblock title %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/store/dashboard.css' %}">
+{% endblock css %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1 class="page-title">Recent activity</h1>
+    <p class="page-subtitle">Welcome back! Here's what's happening today.</p>
+</div>
+
+<!-- Stats Cards -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-header">
+            <div>
+                <div class="stat-label">New Items</div>
+                <div class="stat-value">741</div>
+                <div class="stat-change positive">
+                    <i class="fas fa-arrow-up"></i> 12% from last month
+                </div>
+            </div>
+            <div class="stat-icon primary">
+                <i class="fas fa-box"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-header">
+            <div>
+                <div class="stat-label">New Orders</div>
+                <div class="stat-value">123</div>
+                <div class="stat-change positive">
+                    <i class="fas fa-arrow-up"></i> 8% from yesterday
+                </div>
+            </div>
+            <div class="stat-icon success">
+                <i class="fas fa-shopping-cart"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-header">
+            <div>
+                <div class="stat-label">Refunds</div>
+                <div class="stat-value">12</div>
+                <div class="stat-change negative">
+                    <i class="fas fa-arrow-down"></i> 3% decrease
+                </div>
+            </div>
+            <div class="stat-icon warning">
+                <i class="fas fa-undo"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-header">
+            <div>
+                <div class="stat-label">Messages</div>
+                <div class="stat-value">1</div>
+                <div class="stat-change">
+                    <i class="fas fa-minus"></i> No change
+                </div>
+            </div>
+            <div class="stat-icon info">
+                <i class="fas fa-envelope"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Dashboard Grid -->
+<div class="dashboard-grid">
+    <!-- Sales Chart -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Sales Overview</h3>
+            <a href="#" class="view-all-link">View Report</a>
+        </div>
+        <div class="card-body">
+            <div class="chart-placeholder">
+                <canvas id="salesChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Categories -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Top Item Categories</h3>
+            <a href="#" class="view-all-link">View All</a>
+        </div>
+        <div class="card-body">
+            <div class="category-grid">
+                <div class="category-item">
+                    <div class="category-icon"><i class="fas fa-tshirt"></i></div>
+                    <div>Clothing</div>
+                </div>
+                <div class="category-item">
+                    <div class="category-icon"><i class="fas fa-hat-cowboy"></i></div>
+                    <div>Accessories</div>
+                </div>
+                <div class="category-item">
+                    <div class="category-icon"><i class="fas fa-gift"></i></div>
+                    <div>Gifts</div>
+                </div>
+                <div class="category-item">
+                    <div class="category-icon"><i class="fas fa-shoe-prints"></i></div>
+                    <div>Footwear</div>
+                </div>
+                <div class="category-item">
+                    <div class="category-icon"><i class="fas fa-briefcase"></i></div>
+                    <div>Bags</div>
+                </div>
+                <div class="category-item">
+                    <div class="category-icon"><i class="fas fa-glasses"></i></div>
+                    <div>Eyewear</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bottom Grid -->
+<div class="dashboard-grid">
+    <!-- Stock Numbers -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Stock Numbers</h3>
+        </div>
+        <div class="card-body">
+            <div class="list-item">
+                <div>
+                    <div class="list-item-title">Low stock items</div>
+                </div>
+                <div>
+                    <span class="badge" style="background: var(--danger-color);">12</span>
+                </div>
+            </div>
+            <div class="list-item">
+                <div>
+                    <div class="list-item-title">Item categories</div>
+                </div>
+                <div>
+                    <span class="badge" style="background: var(--primary-color);">6</span>
+                </div>
+            </div>
+            <div class="list-item">
+                <div>
+                    <div class="list-item-title">Refunded items</div>
+                </div>
+                <div>
+                    <span class="badge" style="background: var(--warning-color);">1</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stores List -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Stores List</h3>
+            <a href="#" class="view-all-link">View All</a>
+        </div>
+        <div class="card-body">
+            <div class="list-item">
+                <div>
+                    <div class="list-item-title">Manchester, UK</div>
+                    <div class="list-item-subtitle">23 employees • 308 items</div>
+                </div>
+                <div class="list-item-subtitle">2 orders</div>
+            </div>
+            <div class="list-item">
+                <div>
+                    <div class="list-item-title">Yorkshire, UK</div>
+                    <div class="list-item-subtitle">11 employees • 291 items</div>
+                </div>
+                <div class="list-item-subtitle">15 orders</div>
+            </div>
+            <div class="list-item">
+                <div>
+                    <div class="list-item-title">Hull, UK</div>
+                    <div class="list-item-subtitle">5 employees • 41 items</div>
+                </div>
+                <div class="list-item-subtitle">11 orders</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}
+
+{% block js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+// Sales Chart
+const ctx = document.getElementById('salesChart');
+
+if (ctx) {
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Confirmed', 'Packed', 'Refunded', 'Shipped'],
+            datasets: [{
+                label: 'Sales',
+                data: [180, 250, 80, 320],
+                backgroundColor: [
+                    'rgba(124, 58, 237, 0.8)',
+                    'rgba(124, 58, 237, 0.8)',
+                    'rgba(124, 58, 237, 0.3)',
+                    'rgba(124, 58, 237, 0.8)',
+                ],
+                borderRadius: 8,
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRation: false,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: {
+                        color: 'rgba(0, 0, 0, 0.05)'
+                    }
+                },
+                x : {
+                    grid: {
+                        display: false
+                    }
+                }
+            }
+        }
+    });
+}
+</script>
+{% endblock js %}
