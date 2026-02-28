@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Inventory - Store Management{% endblock title %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/store/inventory_list.css' %}">
+{% endblock css %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1 class="page-title">
+        <i class="fas fa-boxes"></i> Inventory Management
+    </h1>
+    <div class="header-actions">
+        <a href="{% url 'store:inventory_add' %}" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Add Product
+        </a>
+    </div>
+</div>
+
+{% comment %} Filters {% endcomment %}
+<div class="filters-card">
+    <div class="filters-grid">
+        <div class="filter-group">
+            <label for="search" class="filter-label">Search</label>
+            <input type="text" name="search" id="search" class="filter-input" placeholder="Search products...">
+        </div>
+
+        <div class="filter-group">
+            <label for="search" class="filter-label">Category</label>
+            <select class="filter-input">
+                <option value="">All Categories</option>
+                <option value="">Electronics</option>
+                <option value="">Clothing</option>
+                <option value="">Food</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="search" class="filter-label">Stock Status</label>
+            <select class="filter-input">
+                <option value="">All</option>
+                <option value="">In Stock</option>
+                <option value="">Low Stock</option>
+                <option value="">Out of Stock</option>
+            </select>
+        </div>
+    </div>
+</div>
+
+{% comment %} Inventory Grid {% endcomment %}
+<div class="inventory-grid">
+    {% comment %} Sample Products Cards {% endcomment %}
+    <div class="inventory-card" onclick="window.location.href='{% url 'store:inventory_detail' 1 %}'">
+        <div class="card-image">
+            <i class="fas fa-box"></i>
+        </div>
+
+        <div class="card-content">
+            <h3 class="card-title">Product Name</h3>
+            <div class="card-info">
+                <span class="card-price">₱299.00</span>
+                <div class="card-stock">
+                    <span class="stock-badge stock-good">In Stock: 45</span>
+                </div>
+            </div>
+
+            <div class="card-actions">
+                <button class="btn btn-sm btn-outline" onclick="editProduct(1)">
+                    <i class="fas fa-edit"></i> Edit
+                </button>
+                <button class="btn btn-sm btn-primary">
+                    <i class="fas fa-arrow-up"></i> Restock
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="inventory-card">
+        <div class="card-image">
+            <i class="fas fa-box"></i>
+        </div>
+
+        <div class="card-content">
+            <h3 class="card-title">Low Stock Item</h3>
+            <div class="card-info">
+                <span class="card-price">₱150.00</span>
+                <div class="card-stock">
+                    <span class="stock-badge stock-low">Low: 3</span>
+                </div>
+            </div>
+
+            <div class="card-actions">
+                <button class="btn btn-sm btn-outline" onclick="editProduct(2)">
+                    <i class="fas fa-edit"></i> Edit
+                </button>
+                <button class="btn btn-sm btn-primary">
+                    <i class="fas fa-arrow-up"></i> Restock
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="inventory-card">
+        <div class="card-image">
+            <i class="fas fa-box"></i>
+        </div>
+
+        <div class="card-content">
+            <h3 class="card-title">Out of Stock</h3>
+            <div class="card-info">
+                <span class="card-price">₱450.00</span>
+                <div class="card-stock">
+                    <span class="stock-badge stock-out">Out: 0</span>
+                </div>
+            </div>
+
+            <div class="card-actions">
+                <button class="btn btn-sm btn-outline" onclick="editProduct(3)">
+                    <i class="fas fa-edit"></i> Edit
+                </button>
+                <button class="btn btn-sm btn-primary">
+                    <i class="fas fa-arrow-up"></i> Restock
+                </button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% comment %} Empty State (show when no products) {% endcomment %}
+
+{% comment %} <div class="empty-state">
+    <i class="fas fa-box-open"></i>
+    <h3>No Products Found</h3>
+    <p>Start by adding you first product to the inventory</p>
+    <a href="#" class="btn btn-primary" style="margin-top: 1rem;">
+        <i class="fas fa-plut"></i> Add Product
+    </a>
+</div> {% endcomment %}
+
+<script>
+    function editProduct(id) {
+        window.location.href = `/inventory/${id}/edit/`;
+    }
+</script>
+{% endblock content %}
+

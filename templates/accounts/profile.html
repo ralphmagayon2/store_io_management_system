@@ -1,0 +1,259 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Profile - Store Management{% endblock title %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/accounts/profile.css' %}">
+{% endblock css %}
+
+{% block content %}
+
+<div class="profile-container">
+    {% comment %} Profile Header {% endcomment %}
+    <div class="profile-header">
+        <div class="profile-banner"></div>
+        <div class="profile-content">
+            <div class="profile-avatar">
+                <img src="https://ui-avatars.com/api/?name=John+Doe&size=120&background=7c3aed&color=fff" alt="Profile" id="avatarImg">
+                <button class="change-avatar-btn" id="changeAvatar">
+                    <i class="fas fa-camera"></i>
+                </button>
+                <input type="file" id="avatarInput" accept="image/*" hidden>
+            </div>
+
+            <div class="profile-info">
+                <h1 class="profile-name">{{ user.get_full_name|default:user.username }}</h1>
+
+                <p class="profile-role">Store Manager</p>
+                <div class="profile-meta">
+                    <span><i class="fas fa-envelope"></i> {{ user.email }}</span>
+                    <span><i class="fas fa-calendar"></i> Joined {{ user.date_joined|date:"M Y" }}</span>
+                </div>
+            </div>
+
+            <div class="profile-actions">
+                <button class="btn btn-secondary" onclick="window.location.href='{% url 'store:settings' %}'">
+                    <i class="fas fa-cog"></i> Settings
+                </button>
+                <button class="btn btn-primary" id="editProfileBtn">
+                    <i class="fas fa-edit"></i> Edit Profile
+                </button>
+            </div>
+        </div>
+    </div>
+
+    {% comment %} Stats Grid {% endcomment %}
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon primary">
+                <i class="fas fa-shopping-cart"></i>
+            </div>
+
+            <div class="stat-content">
+                <div class="stat-label">Total Sales</div>
+                <div class="stat-value">1,247</div>
+                <div class="stat-note">This month: 156</div>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon success">
+                <i class="fas fa-money-bill-wave"></i>
+            </div>
+
+            <div class="stat-content">
+                <div class="stat-label">Total Revenue</div>
+                <div class="stat-value">₱342,890</div>
+                <div class="stat-note">This month: ₱46,644</div>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon warning">
+                <i class="fas fa-box"></i>
+            </div>
+
+            <div class="stat-content">
+                <div class="stat-label">Products Managed</div>
+                <div class="stat-value">89</div>
+                <div class="stat-note">Active Inventory</div>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon info">
+                <i class="fas fa-clock"></i>
+            </div>
+
+            <div class="stat-content">
+                <div class="stat-label">Working Days</div>
+                <div class="stat-value">247</div>
+                <div class="stat-note">Since joining</div>
+            </div>
+        </div>
+    </div>
+
+    {% comment %} Contents Grid {% endcomment %}
+    <div class="content-grid">
+        {% comment %} Recent Activity {% endcomment %}
+        <div class="activity-card">
+            <div class="card-header">
+                <h3><i class="fas fa-history"></i> Recent Activity</h3>
+            </div>
+
+            <div class="activity-list">
+                <div class="activity-item">
+                    <div class="activity-icon sale">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+
+                    <div class="activity-content">
+                        <div class="activity-title">Completed sale #TNX-12345</div>
+                        <div class="activity-time">2 hours ago</div>
+                    </div>
+                    <div class="activity-badge success">₱ 897.00</div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-icon product">
+                        <i class="fas fa-box"></i>
+                    </div>
+
+                    <div class="activity-content">
+                        <div class="activity-title">Added new product "Product X"</div>
+                        <div class="activity-time">5 hours ago</div>
+                    </div>
+                    <div class="activity-badge info">New</div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-icon restock">
+                        <i class="fas fa-boxes"></i>
+                    </div>
+
+                    <div class="activity-content">
+                        <div class="activity-title">Restocked "Product U" - 50 units</div>
+                        <div class="activity-time">1 day ago</div>
+                    </div>
+                    <div class="activity-badge warning">+50</div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-icon report">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+
+                    <div class="activity-content">
+                        <div class="activity-title">Generated daily report</div>
+                        <div class="activity-itme">1 day ago</div>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-icon sale">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+
+                    <div class="activity-content">
+                        <div class="activity-title">Completed sale #TNX-12344</div>
+                        <div class="activity-time">2 days ago</div>
+                    </div>
+                    <div class="activity-badge success">₱450.00</div>
+                </div>
+            </div>
+        </div>
+
+        {% comment %} Personal Info {% endcomment %}
+        <div class="info-card">
+            <div class="card-header">
+                <h3><i class="fas fa-user"></i> Personal Information</h3>
+            </div>
+
+            <div class="info-list">
+                <div class="info-item">
+                    <label>Full Name</label>
+                    <span>{{ user.get_full_name|default:user.username }}</span>
+                </div>
+
+                <div class="info-item">
+                    <label>Username</label>
+                    <span>{{ user.username }}</span>
+                </div>
+
+                <div class="info-item">
+                    <label>Email</label>
+                    <span>{{ user.email }}</span>
+                </div>
+
+                <div class="info-item">
+                    <label>Phone</label>
+                    <span>+63 912 345 6789</span>
+                </div>
+
+                <div class="info-item">
+                    <label>Role</label>
+                    <span class="role-badge">Store Manager</span>
+                </div>
+
+                <div class="info-item">
+                    <label>Department</label>
+                    <span>Sales & Inventory</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% comment %} Edit Profile Modal {% endcomment %}
+    <div class="modal" id="editModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-edit"></i> Edit Profile</h2>
+                <button class="modal-close" onclick="closeEditModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <form action="" id="editProfileForm">
+
+                    <div class="form-group">
+                        <label for="firstName"></label>
+                        <input type="text" name="firstname" id="firstName" class="form-input" value="John">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" name="lastname" id="lastName" class="form-input" value="Doe">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" name="email" id="email" class="form-input" value="john.doe@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" name="phone" id="phone" class="form-input" value="+63 912 345 6789">
+                    </div>
+
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeEditModal()">Cancel</button>
+                <button class="btn btn-primary" id="saveProfileBtn">
+                    <i class="fas fa-save"></i> Save Changes
+                </button>
+            </div>
+        </div>
+
+    </div>
+    
+</div>
+
+{% endblock content %}
+
+{% block js %}
+    <script src="{% static 'js/accounts/profile.js' %}"></script>
+{% endblock js %}

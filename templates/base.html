@@ -25,6 +25,13 @@
 </head>
 <body>
 
+    <script>
+        // Apply these immediately before the test rest of the page renders
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-theme');
+        }
+    </script>
+
     {% comment %} Sidebar Navigation {% endcomment %}
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
@@ -95,7 +102,7 @@
 
                 {% if user.is_admin %}
                 <li class="nav-item">
-                    <a href="{% url 'admin:index' %}" class="nav-link" data-tooltip="Settings">
+                    <a href="{% url 'store:settings' %}" class="nav-link" data-tooltip="Settings">
                         <i class="fas fa-cog"></i>
                         <span>Settings</span>
                     </a>
@@ -140,7 +147,7 @@
                     <i class="fas fa-comment-dots"></i>
                 </button>
 
-                <button class="icon-btn" title="Notifications">
+                <button class="icon-btn" title="Notifications" onclick="window.location.href='{% url 'store:low_stock_alert' %}'">
                     <i class="fas fa-bell"></i>
                     {% if low_stock_count > 0 %}
                     <span class="notification-dot"></span>

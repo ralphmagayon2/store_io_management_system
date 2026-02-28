@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Product Details - Store Management{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/store/inventory_detail.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="detail-container">
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb">
+        <a href="{% url 'store:dashboard' %}"><i class="fas fa-home"></i> Home</a>
+        <i class="fas fa-chevron-right"></i>
+        <a href="{% url 'store:inventory_list' %}">Inventory</a>
+        <i class="fas fa-chevron-right"></i>
+        <span>Product Details</span>
+    </nav>
+
+    <!-- Product Header -->
+    <div class="product-header">
+        <div class="header-left">
+            <div class="product-icon-large">
+                <i class="fas fa-box"></i>
+            </div>
+            <div class="header-info">
+                <h1 class="product-title">Product Name</h1>
+                <div class="product-meta">
+                    <span><i class="fas fa-tag"></i> Electronics</span>
+                    <span><i class="fas fa-barcode"></i> SKU: PROD-001</span>
+                </div>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-secondary" onclick="history.back()">
+                <i class="fas fa-arrow-left"></i> Back
+            </button>
+            <button class="btn btn-primary" id="editBtn">
+                <i class="fas fa-edit"></i> Edit
+            </button>
+        </div>
+    </div>
+
+    <!-- Info Grid -->
+    <div class="detail-grid">
+        <div class="left-column">
+            <div class="info-card">
+                <h2><i class="fas fa-info-circle"></i> Information</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>Price</label>
+                        <div class="price-value">₱299.00</div>
+                    </div>
+                    <div class="info-item">
+                        <label>Stock</label>
+                        <span class="stock-badge stock-good">45 units</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Cost</label>
+                        <div>₱200.00</div>
+                    </div>
+                    <div class="info-item">
+                        <label>Profit</label>
+                        <div class="text-success">49.5%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="right-column">
+            <div class="history-card">
+                <h2><i class="fas fa-history"></i> History</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-marker in">
+                            <i class="fas fa-arrow-up"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <div>Stock In - 50 units</div>
+                            <small>2 days ago</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block js %}
+<script src="{% static 'js/store/inventory_detail.js' %}"></script>
+{% endblock %}

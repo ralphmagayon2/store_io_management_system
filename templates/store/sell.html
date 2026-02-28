@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Sell - Store Management{% endblock title %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/store/sell.css' %}">
+{% endblock css %}
+
+{% block content %}
+
+<div class="pos-container">
+    {% comment %} Products Section {% endcomment %}
+    <div class="products-section">
+
+        <div class="section-header">
+            <h2 class="section-title">
+                <i class="fas fa-shopping-bag"></i> Products
+            </h2>
+        </div>
+
+        <div class="search-filter">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" name="search" id="productSearch" placeholder="Search products...">
+            </div>
+
+            <select id="categoryFilter" class="filter-select">
+                <option value="">All Categories</option>
+                <option value="electronics">Electronics</option>
+                <option value="clothing">Clothing</option>
+                <option value="food">Food</option>
+            </select>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+            {% comment %} Sample Products {% endcomment %}
+            <div class="product-card" data-id="1" data-name="Product 1" data-price="299.00" data-stock="45">
+                <div class="product-icon">
+                    <i class="fas fa-box"></i>
+                </div>
+                <div class="product-name">Product 1</div>
+                <div class="product-price">₱299.00</div>
+                <div class="product-stock">Stock: 45</div>
+            </div>
+        </div>
+    </div>
+
+    {% comment %} Cart Section {% endcomment %}
+    <div class="cart-section">
+
+        <div class="cart-header">
+            <h2 class="cart-title">
+                <i class="fas fa-shopping-cart"></i>
+            </h2>
+            <span class="cart-count" id="cartCount">0 items</span>
+        </div>
+
+        <button class="clear-cart-btn" id="clearCart">
+            <i class="fas fa-trash-alt"></i> Clear
+        </button>
+
+        <div class="cart-items" id="cartItems">
+            <div class="empty-cart">
+                <i class="fas fa-shopping-basket"></i>
+                <p>Cart is empty</p>
+            </div>
+        </div>
+
+        <div class="discount-section">
+            <h3>Discount</h3>
+            <div class="discount-options">
+                <button class="discount-btn active" data-discount="0">None</button>
+                <button class="discount-btn" data-discount="10">Student 10%</button>
+                <button class="discount-btn" data-discount="20">Senior 20%</button>
+            </div>
+        </div>
+
+        <div class="totals-section">
+            <div class="total-row">
+                <span>Subtotal:</span>
+                <span id="subtotal">₱0.00</span>
+            </div>
+
+            <div class="total-row discount-row">
+                <span>Discount (<span id="discountPercent">0</span>%):</span>
+                <span id="discountAmount">-₱0.00</span>
+            </div>
+
+            <div class="total-row">
+                <span>Tax (12%):</span>
+                <span id="taxAmount">₱0.00</span>
+            </div>
+            
+            <div class="total-divider"></div>
+            
+            <div class="total-row final-total">
+                <span>Total Amount:</span>
+                <span id="totalAmount">₱0.00</span>
+            </div>
+        </div>
+
+        <button class="checkout-btn" id="checkoutBtn" disabled>
+            <i class="fas fa-check-circle"></i> Complete Sale
+        </button>
+    </div>
+</div>
+
+{% endblock content %}
+
+{% block js %}
+<script src="{% static 'js/store/sell.js' %}"></script>
+{% endblock js %}

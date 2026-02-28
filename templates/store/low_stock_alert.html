@@ -1,0 +1,169 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Low Stock Alert - Store Management{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/store/low_stock_alert.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="alert-container">
+    <!-- Header -->
+    <div class="page-header">
+        <div class="header-left">
+            <h1 class="page-title">
+                <i class="fas fa-exclamation-triangle"></i> Low Stock Alert
+            </h1>
+            <p class="page-subtitle">Products that need restocking</p>
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-secondary" id="exportBtn">
+                <i class="fas fa-download"></i> Export
+            </button>
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+        <div class="stat-card critical">
+            <div class="stat-icon">
+                <i class="fas fa-times-circle"></i>
+            </div>
+            <div class="stat-content">
+                <div class="stat-label">Out of Stock</div>
+                <div class="stat-value">3</div>
+            </div>
+        </div>
+
+        <div class="stat-card warning">
+            <div class="stat-icon">
+                <i class="fas fa-exclamation-circle"></i>
+            </div>
+            <div class="stat-content">
+                <div class="stat-label">Low Stock</div>
+                <div class="stat-value">8</div>
+            </div>
+        </div>
+
+        <div class="stat-card info">
+            <div class="stat-icon">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <div class="stat-content">
+                <div class="stat-label">Value at Risk</div>
+                <div class="stat-value">₱15,450</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters-card">
+        <div class="filters-grid">
+            <div class="filter-group">
+                <label>Search</label>
+                <input type="text" id="searchInput" class="filter-input" placeholder="Product name...">
+            </div>
+            <div class="filter-group">
+                <label>Category</label>
+                <select id="categoryFilter" class="filter-input">
+                    <option value="">All</option>
+                    <option value="electronics">Electronics</option>
+                    <option value="clothing">Clothing</option>
+                    <option value="food">Food</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Status</label>
+                <select id="statusFilter" class="filter-input">
+                    <option value="">All</option>
+                    <option value="out">Out of Stock</option>
+                    <option value="critical">Critical</option>
+                    <option value="low">Low</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="products-grid" id="productsGrid">
+        <div class="product-card" data-name="Product A" data-category="electronics" data-status="out">
+            <div class="card-header">
+                <div class="product-icon">
+                    <i class="fas fa-laptop"></i>
+                </div>
+                <div class="status-badge critical">OUT OF STOCK</div>
+            </div>
+            <div class="card-body">
+                <h3>Product A</h3>
+                <div class="product-details">
+                    <div class="detail-row">
+                        <span>Current:</span>
+                        <span class="danger">0 units</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Reorder:</span>
+                        <span>10 units</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Price:</span>
+                        <span>₱450.00</span>
+                    </div>
+                </div>
+                <div class="stock-bar">
+                    <div class="stock-fill" style="width: 0%"></div>
+                </div>
+            </div>
+            <div class="card-footer">
+                <button class="btn btn-sm btn-primary" onclick="restockProduct(1)">
+                    <i class="fas fa-box"></i> Restock
+                </button>
+                <button class="btn btn-sm btn-outline" onclick="viewDetails(1)">
+                    Details
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card" data-name="Product B" data-category="clothing" data-status="critical">
+            <div class="card-header">
+                <div class="product-icon">
+                    <i class="fas fa-tshirt"></i>
+                </div>
+                <div class="status-badge warning">LOW STOCK</div>
+            </div>
+            <div class="card-body">
+                <h3>Product B</h3>
+                <div class="product-details">
+                    <div class="detail-row">
+                        <span>Current:</span>
+                        <span class="warning">3 units</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Reorder:</span>
+                        <span>10 units</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Price:</span>
+                        <span>₱299.00</span>
+                    </div>
+                </div>
+                <div class="stock-bar">
+                    <div class="stock-fill" style="width: 30%;"></div>
+                </div>
+            </div>
+            <div class="card-footer">
+                <button class="btn btn-sm btn-primary" onclick="restockProduct(2)">
+                    <i class="fas fa-box"></i> Restock
+                </button>
+                <button class="btn btn-sm btn-outline" onclick="viewDetails(2)">
+                    Details
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block js %}
+<script src="{% static 'js/store/low_stock_alert.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,89 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Store Management</title>
+
+    {% comment %} Logo {% endcomment %}
+    <link rel="icon" href="{% static 'img/Store.io.png' %}" type="image/x-icon">
+    
+    {% comment %} Font Awesome {% endcomment %}
+    <link rel="stylesheet" href="{% static 'fontawesome/css/all.min.css' %}">
+    
+    {% comment %} Google Fonts {% endcomment %}
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    {% comment %} Login style {% endcomment %}
+    <link rel="stylesheet" href="{% static 'css/accounts/login.css' %}">
+</head>
+<body>
+
+    {% comment %} Animated Background {% endcomment %}
+    <div class="animated-background" id="bgContainer"></div>
+
+    <div class="content-wrapper">
+        <div class="login-container">
+        
+            {% comment %} Header {% endcomment %}
+            <div class="login-header">
+                <div class="logo">
+                    <i class="fas fa-store"></i>
+                    <span>Store.io</span>
+                </div>
+                <h1 class="login-title">Welcome Back</h1>
+                <p class="login-subtitle">Sign in to continue</p>
+            </div>
+
+            {% comment %} Messages {% endcomment %}
+            {% if messages %}
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    <i class="fas fa-{% if message.tags == 'success' %}check-circle{% elif message.tags == 'error' %}exclamation-circle{% else %}info-circle{% endif %}"></i>
+                    {{ message }}
+                </div>
+                {% endfor %}
+            {% endif %}
+
+            {% comment %} Form {% endcomment %}
+            <form method="POST" id="loginForm" novalidate>
+                {% csrf_token %}
+                
+                <div class="input-container">
+                    <input type="text" name="username" id="username" class="input" required autocomplete="username">
+                    <label for="username">Username</label>
+                    <span>Username</span>
+                    <i class="fas fa-user input-icon-right"></i>
+                </div>
+
+                <div class="input-container">
+                    <input type="password" name="password" id="password" class="input" required autocomplete="current-password">
+                    <label for="password">Password</label>
+                    <span>Password</span>
+                    <i class="fas fa-eye input-icon-right toggle-password" id="togglePassword"></i>
+                </div>
+
+                <button type="submit" class="btn-login">
+                    <i class="fas fa-sign-in-alt"></i> Sign In
+                </button>
+            </form>
+
+            <div class="demo-credentials">
+                <h4><i class="fas fa-key"></i> Demo Accounts</h4>
+                <div class="demo-item">
+                    <span>Admin:</span>
+                    <span class="demo-value">admin / admin123</span>
+                </div>
+                <div class="demo-item">
+                    <span>Cashier:</span>
+                    <span class="demo-value">cashier / cashier123</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    
+    <script src="{% static 'js/accounts/login.js' %}"></script>
+</body>
+</html>

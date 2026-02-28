@@ -1,0 +1,154 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{% if product %}Edit Product{% else %}Add Product{% endif %} - Store Management{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/store/inventory_form.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <!-- Header -->
+    <div class="form-header">
+        <div class="header-left">
+            <h1 class="page-title">
+                <i class="fas fa-{% if product %}edit{% else %}plus-circle{% endif %}"></i>
+                {% if product %}Edit Product{% else %}Add New Product{% endif %}
+            </h1>
+            <p class="page-subtitle">
+                {% if product %}Update product information{% else %}Fill in the details below{% endif %}
+            </p>
+        </div>
+        <button class="btn btn-secondary" onclick="history.back()">
+            <i class="fas fa-times"></i> Cancel
+        </button>
+    </div>
+
+    <!-- Form Card -->
+    <div class="form-card">
+        <form method="POST" id="productForm" enctype="multipart/form-data" novalidate>
+            {% csrf_token %}
+
+            <div class="form-grid">
+                <!-- Product Name -->
+                <div class="input-container full-width">
+                    <input type="text" name="name" id="name" class="input" required value="{{ product.name|default:'' }}">
+                    <label for="name">Product Name</label>
+                    <span>Product Name</span>
+                    <i class="fas fa-box input-icon-right"></i>
+                </div>
+
+                <!-- Price -->
+                <div class="input-container">
+                    <input type="number" name="price" id="price" class="input" required step="0.01" min="0" value="{{ product.price|default:'' }}">
+                    <label for="price">Price</label>
+                    <span>Price</span>
+                    <i class="fas fa-peso-sign input-icon-right"></i>
+                </div>
+
+                <!-- Cost Price -->
+                <div class="input-container">
+                    <input type="number" name="cost" id="cost" class="input" step="0.01" min="0" value="{{ product.cost|default:'' }}">
+                    <label for="cost">Cost Price</label>
+                    <span>Cost Price</span>
+                    <i class="fas fa-dollar-sign input-icon-right"></i>
+                </div>
+
+                <!-- Stock Quantity -->
+                <div class="input-container">
+                    <input type="number" name="stock" id="stock" class="input" required min="0" value="{{ product.stock|default:'' }}">
+                    <label for="stock">Stock Quantity</label>
+                    <span>Stock Quantity</span>
+                    <i class="fas fa-boxes input-icon-right"></i>
+                </div>
+
+                <!-- Reorder Point -->
+                <div class="input-container">
+                    <input type="number" name="reorder_point" id="reorder_point" class="input" min="0" value="{{ product.reorder_point|default:'10' }}">
+                    <label for="reorder_point">Reorder Point</label>
+                    <span>Reorder Point</span>
+                    <i class="fas fa-bell input-icon-right"></i>
+                </div>
+
+                <!-- Category -->
+                <div class="input-container">
+                    <input type="text" name="category" id="category" class="input" list="category-list" required placeholder=" ">
+                    <label for="category">Category</label>
+                    <span>Category</span>
+                    <i class="fas fa-tag input-icon-right"></i>
+
+                    <datalist id="category-list">
+                        <option value="Electronics"></option>
+                        <option value="Clothing"></option>
+                        <option value="Food & Beverages"></option>
+                        <option value="Accessories"></option>
+                        <option value="Other"></option>
+                    </datalist>
+                </div>
+
+                <!-- SKU -->
+                <div class="input-container">
+                    <input type="text" name="sku" id="sku" class="input" value="{{ product.sku|default:'' }}">
+                    <label for="sku">SKU / Barcode</label>
+                    <span>SKU / Barcode</span>
+                    <i class="fas fa-barcode input-icon-right"></i>
+                </div>
+
+                <!-- Description -->
+                <div class="input-container textarea full-width">
+                    <textarea name="description" id="description" class="input" rows="4">{{ product.description|default:'' }}</textarea>
+                    <label for="description">Description</label>
+                    <span>Description</span>
+                </div>
+
+                <!-- Image Upload -->
+                <div class="image-upload-container full-width">
+                    <label class="upload-label">Product Image</label>
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <div class="upload-text">
+                            <p>Click to upload or drag and drop</p>
+                            <span>PNG, JPG up to 5MB</span>
+                        </div>
+                        <input type="file" name="image" id="image" accept="image/*" hidden>
+                    </div>
+                    <div class="image-preview" id="imagePreview" style="display: none;">
+                        <img src="" alt="Preview" id="previewImg">
+                        <button type="button" class="remove-image" id="removeImage">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="history.back()">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+                <button type="submit" class="btn btn-primary" id="submitBtn">
+                    <i class="fas fa-save"></i> {% if product %}Update Product{% else %}Add Product{% endif %}
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Quick Tips -->
+    <div class="tips-card">
+        <h3><i class="fas fa-lightbulb"></i> Quick Tips</h3>
+        <ul>
+            <li><strong>Reorder Point:</strong> Set when you want to be alerted to restock</li>
+            <li><strong>Cost Price:</strong> Your purchase price (optional, for profit tracking)</li>
+            <li><strong>SKU:</strong> Unique identifier for inventory tracking</li>
+            <li><strong>Images:</strong> Clear product photos help with identification</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}
+
+{% block js %}
+<script src="{% static 'js/store/inventory_form.js' %}"></script>
+{% endblock %}

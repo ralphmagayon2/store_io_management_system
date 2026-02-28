@@ -1,0 +1,239 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Daily Report - Store Management{% endblock title %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/store/daily_report.css' %}">
+{% endblock css %}
+
+{% block content %}
+
+<div class="report-container">
+    <!-- Header -->
+    <div class="report-header">
+        <div class="header-left">
+            <h1 class="page-title">
+                <i class="fas fa-chart-bar"></i> Daily Sales Report
+            </h1>
+            <p class="page-subtitle">Today's performance overview</p>
+        </div>
+        <div class="header-actions">
+            <input type="date" id="reportDate" class="date-input">
+            <button class="btn btn-secondary" id="printBtn">
+                <i class="fas fa-print"></i> Print
+            </button>
+            <button class="btn btn-primary" id="exportBtn">
+                <i class="fas fa-download"></i> Export PDF
+            </button>
+        </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="summary-grid">
+        <div class="summary-card primary">
+            <div class="card-icon">
+                <i class="fas fa-dollar-sign"></i>
+            </div>
+            <div class="card-content">
+                <div class="card-label">Total Sales</div>
+                <div class="card-value" title="₱12,450.00">₱12,450.00</div>
+                <div class="card-change positive">
+                    <i class="fas fa-arrow-up"></i> 15% vs yesterday
+                </div>
+            </div>
+        </div>
+
+        <div class="summary-card success">
+            <div class="card-icon">
+                <i class="fas fa-shopping-cart"></i>
+            </div>
+            <div class="card-content">
+                <div class="card-label">Transactions</div>
+                <div class="card-value" title="42">42</div>
+                <div class="card-change positive">
+                    <i class="fas fa-arrow-up"></i> 8 more than yesterday
+                </div>
+            </div>
+        </div>
+
+        <div class="summary-card warning">
+            <div class="card-icon">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <div class="card-content">
+                <div class="card-label">Avg Transaction</div>
+                <div class="card-value" title="₱296.43">₱296.43</div>
+                <div class="card-change negative">
+                    <i class="fas fa-arrow-down"></i> 5% vs yesterday
+                </div>
+            </div>
+        </div>
+
+        <div class="summary-card info">
+            <div class="card-icon">
+                <i class="fas fa-box"></i>
+            </div>
+            <div class="card-content">
+                <div class="card-label">Items Sold</div>
+                <div class="card-value" title="127">127</div>
+                <div class="card-change positive">
+                    <i class="fas fa-arrow-up"></i> 12% vs yesterday
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="charts-row">
+        <!-- Sales by Hour -->
+        <div class="chart-card">
+            <div class="chart-header">
+                <h3><i class="fas fa-clock"></i> Sales by Hour</h3>
+            </div>
+            <div class="chart-body">
+                <canvas id="hourlyChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Payment Methods -->
+        <div class="chart-card">
+            <div class="chart-header">
+                <h3><i class="fas fa-wallet"></i> Payment Methods</h3>
+            </div>
+            <div class="chart-body">
+                <canvas id="paymentChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Products -->
+    <div class="products-card">
+        <div class="card-header">
+            <h3><i class="fas fa-star"></i> Top Selling Products</h3>
+        </div>
+        <div class="products-list">
+            <div class="product-item">
+                <div class="product-rank">1</div>
+                <div class="product-info">
+                    <div class="product-name">Product A</div>
+                    <div class="product-stats">45 units • ₱13,455</div>
+                </div>
+                <div class="product-bar">
+                    <div class="bar-fill" style="width: 100%;"></div>
+                </div>
+            </div>
+
+            <div class="product-item">
+                <div class="product-rank">2</div>
+                <div class="product-info">
+                    <div class="product-name">Product B</div>
+                    <div class="product-stats">32 units • ₱9,600</div>
+                </div>
+                <div class="product-bar">
+                    <div class="bar-fill" style="width: 71%;"></div>
+                </div>
+            </div>
+
+            <div class="product-item">
+                <div class="product-rank">3</div>
+                <div class="product-info">
+                    <div class="product-name">Product C</div>
+                    <div class="product-stats">28 units • ₱8,400</div>
+                </div>
+                <div class="product-bar">
+                    <div class="bar-fill" style="width: 62%;"></div>
+                </div>
+            </div>
+
+            <div class="product-item">
+                <div class="product-rank">4</div>
+                <div class="product-info">
+                    <div class="product-name">Product D</div>
+                    <div class="product-stats">15 units • ₱4,485</div>
+                </div>
+                <div class="product-bar">
+                    <div class="bar-fill" style="width: 33%;"></div>
+                </div>
+            </div>
+
+            <div class="product-item">
+                <div class="product-rank">5</div>
+                <div class="product-info">
+                    <div class="product-name">Product E</div>
+                    <div class="product-stats">12 units • ₱3,588</div>
+                </div>
+                <div class="product-bar">
+                    <div class="bar-fill" style="width: 27%;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Performance -->
+    <div class="categories-card">
+        <div class="card-header">
+            <h3><i class="fas fa-th-large"></i> Category Performance</h3>
+        </div>
+        <div class="categories-grid">
+            <div class="category-item">
+                <div class="category-icon electronics">
+                    <i class="fas fa-laptop"></i>
+                </div>
+                <div class="category-info">
+                    <div class="category-name">Electronics</div>
+                    <div class="category-stats">
+                        <span class="sales">₱5,250</span>
+                        <span class="units">18 units</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-item">
+                <div class="category-icon clothing">
+                    <i class="fas fa-tshirt"></i>
+                </div>
+                <div class="category-info">
+                    <div class="category-name">Clothing</div>
+                    <div class="category-stats">
+                        <span class="sales">₱4,100</span>
+                        <span class="units">32 units</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-item">
+                <div class="category-icon food">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <div class="category-info">
+                    <div class="category-name">Food</div>
+                    <div class="category-stats">
+                        <span class="sales">₱2,100</span>
+                        <span class="units">47 units</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-item">
+                <div class="category-icon accessories">
+                    <i class="fas fa-gem"></i>
+                </div>
+                <div class="category-info">
+                    <div class="category-name">Accessories</div>
+                    <div class="category-stats">
+                        <span class="sales">₱1,000</span>
+                        <span class="units">30 units</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}
+
+{% block js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="{% static 'js/store/daily_report.js' %}"></script>
+{% endblock %}

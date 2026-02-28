@@ -538,6 +538,11 @@ body:has(.sidebar.collapsed) .main-content {
     box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
 }
 
+/* Dark theme - search */
+.dark-theme .search-bar input {
+    color: white !important;
+}
+
 .header-actions {
     display: flex;
     align-items: center;
@@ -806,6 +811,12 @@ OVERLAY (Mobile)
     opacity: 1;
     visibility: visible;
 }
+
+/* ==================== TOAST MESSAGE STYLE ==================== */
+.toast-success { color: #10b981; border-left-color:#10b981; }
+.toast-error   { color: #ef4444; border-left-color:#ef4444; }
+.toast-warning { color: #f59e0b; border-left-color:#f59e0b; }
+.toast-info    { color: #3b82f6; border-left-color:#3b82f6; }
 
 /* 
 ====================================

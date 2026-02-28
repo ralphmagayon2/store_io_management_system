@@ -1,0 +1,355 @@
+/* Sales Receipt Styles - Print Optimized */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f3f4f6;
+    padding: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+/* CONTAINER */
+.receipt-container {
+    max-width: 800px;
+    width: 100%;
+}
+
+/* ACTIONS */
+.receipt-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    margin-bottom: 1.5rem;
+}
+
+.btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+    transition: all 0.3s;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(124, 58, 237, 0.5);
+}
+
+.btn-secondary {
+    background: #f3f4f6;
+    color: #1f2937;
+    border: 2px solid #e5e7eb;
+}
+
+.btn-secondary:hover {
+    background: #fff;
+    border-color: #7c3aed;
+    color: #7c3aed;
+}
+
+/* RECEIPT PAPER */
+.receipt-paper {
+    background: white;
+    padding: 3rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* HEADER */
+.receipt-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.store-logo {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.75rem;
+    margin: 0 auto 1rem;
+}
+
+.store-name {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 0.5rem;
+}
+
+.store-info {
+    color: #6d28d9;
+    font-size: 0.875rem;
+    margin-bottom: 0.25rem;
+}
+
+/* DIVIDER */
+.divider {
+    height: 2px;
+    background: #e5e7eb;
+    margin: 1.5rem 0;
+}
+
+.divider.dashed {
+    border-top: 2px dashed #e5e7eb;
+    height: 0;
+    background: none;
+}
+
+/* INFO SECTIONS */
+.transaction-info,
+.payment-section {
+    margin-bottom: 1rem;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    font-size: 0.9rem;
+}
+
+.info-row span:first-child {
+    color: #6b7280;
+}
+
+.info-row strong {
+    color: #1f2937;
+    font-weight: 600;
+}
+
+/* ITEMS TABLE */
+.items-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+}
+
+.items-table thead th {
+    text-align: left;
+    padding: 0.75rem 0.5rem;
+    border-bottom: 2px solid #e5e7eb;
+    color: #6b7280;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.items-table tbody td {
+    padding: 0.75rem 0.5rem;
+    border-bottom: 1px solid #f3f4f6;
+    color: #1f2937;
+    font-size: 0.9rem;
+}
+
+.items-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.items-table th:nth-child(2),
+.items-table td:nth-child(2),
+.items-table th:nth-child(3),
+.items-table td:nth-child(3),
+.items-table th:nth-child(4),
+.items-table td:nth-child(4) {
+    text-align: right;
+}
+
+.items-table th:nth-child(1),
+.items-table td:nth-child(1) {
+    width: 50%;
+}
+
+/* TOTALS */
+.totals-section {
+    margin: 1rem 0;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    font-size: 0.95rem;
+}
+
+.total-row span:first-child {
+    color: #6b7280;
+}
+
+.total-row span:last-child {
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.total-row span.discount {
+    color: #ef4444;
+}
+
+.grand-total {
+    font-size: 1.25rem;
+    font-weight: 700;
+    padding-top: 1rem;
+}
+
+.grand-total span:first-child {
+    color: #1f2937;
+}
+
+.grand-total span:last-child {
+    color: #7c3aed;
+}
+
+/* PAYMENT */
+.change {
+    color: #10b981 !important;
+    font-size: 1.125rem !important;
+}
+
+/* FOOTER */
+.receipt-footer {
+    text-align: center;
+    margin-top: 1.5rem;
+}
+
+.thank-you {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 0.75rem;
+}
+
+.footer-note {
+    color: #6b7280;
+    font-size: 0.85rem;
+    margin-bottom: 0.5rem;
+}
+
+/* PRINT STYLES */
+@media print {
+    /* Remove browser default margins */
+    @page {
+        /* Set paper size to legal and remove margins */
+        size: 8.5in 14in;
+        margin: 0;
+    }
+
+    body {
+        background: white;
+        padding: 0;
+    }
+
+    .receipt-container {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    .receipt-paper {
+        box-shadow: none;
+        border-radius: 0;
+        padding: 1rem 2rem;
+        max-width: 100%;
+        margin: 0;
+        break-inside: avoid; /* Page breaks */
+    }
+
+    .divider {
+        background: #000;
+    }
+
+    .divider.dashed {
+        border-top-color: #000;
+    }
+
+    /* Ensure colors print */
+    * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    /* Ensure font sizes don't scale up too much */
+    .store-name { font-size: 1.4rem; }
+    .thank-you { margin-top: 10px; }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    body {
+        padding: 1rem;
+    }
+
+    .receipt-paper {
+        padding: 2rem 1.5rem;
+    }
+
+    .receipt-actions {
+        margin: 1.5rem auto;
+        width: fit-content;
+        max-width: 250px;
+    }
+
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .items-table {
+        font-size: 0.85rem;
+    }
+
+    .items-table th,
+    .items-table td {
+        padding: 0.5rem 0.25rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .receipt-paper {
+        padding: 1.5rem 1rem;
+    }
+
+    .store-name {
+        font-size: 1.5rem;
+    }
+
+    .store-info {
+        font-size: 0.8rem;
+    }
+
+    .items-table {
+        font-size: 0.8rem;
+    }
+
+    .info-row,
+    .total-row {
+        font-size: 0.85rem;
+    }
+}

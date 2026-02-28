@@ -1,0 +1,526 @@
+/* Inventory Form Page Styles */
+
+.form-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* ==================== FORM HEADER ==================== */
+.form-header {
+    background: var(--surface-color);
+    border-radius: var(--border-radius-lg);
+    padding: 2rem;
+    box-shadow: var(--box-shadow);
+    margin-bottom: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.header-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+}
+
+.page-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.page-subtitle {
+    color: var(--text-secondary);
+    margin-left: 40px;
+}
+
+/* ==================== BUTTONS ==================== */
+.btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-primary {
+    background: var(--primary-gradient);
+    color: white;
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(124, 58, 237, 0.4);
+}
+
+.btn-secondary {
+    background: var(--background-color);
+    color: var(--text-primary);
+    border: 2px solid var(--border-color);
+    /* display: flex;
+    align-items: center;
+    justify-content: center; */
+}
+
+.btn-secondary:hover {
+    background: var(--surface-color);
+    border-color: var(--primary-color);
+}
+
+/* ==================== FORM CARD ==================== */
+.form-card {
+    background: var(--surface-color);
+    border-radius: var(--border-radius-lg);
+    padding: 2rem;
+    box-shadow: var(--box-shadow);
+    margin-bottom: 1.5rem;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+/* ==================== INPUT FIELDS (Contact Form Style) ==================== */
+.input-container {
+    position: relative;
+}
+
+.input-container.full-width {
+    grid-column: 1 / -1;
+}
+
+.input {
+    width: 100%;
+    outline: none;
+    border: 2px solid var(--primary-light);
+    background: white;
+    padding: 0.75rem 3rem 0.75rem 1.25rem;
+    color: var(--primary-dark);
+    font-weight: 500;
+    font-size: 0.95rem;
+    letter-spacing: 0.3px;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    font-family: 'Inter', sans-serif;
+}
+
+.input:focus {
+    border-color: var(--primary-color);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+}
+
+/* Textarea */
+.input-container.textarea .input {
+    border-radius: 20px;
+    padding: 1rem 1.25rem;
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Select */
+select.input {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237c3aed' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 1.5rem center;
+    background-size: 1.25rem;
+    padding-right: 4rem;
+}
+
+/* Label */
+.input-container label {
+    position: absolute;
+    top: 50%;
+    left: 20px;
+    transform: translateY(-50%);
+    padding: 0 0.4rem;
+    color: var(--text-gray);
+    font-size: 0.9rem;
+    font-weight: 400;
+    pointer-events: none;
+    z-index: 1000;
+    transition: all 0.3s ease;
+    background: transparent;
+}
+
+.input-container.textarea label {
+    top: 1.25rem;
+    transform: translateY(0);
+}
+
+/* Input Span (for animation background) */
+.input-container span {
+    position: absolute;
+    top: 0;
+    left: 25px;
+    transform: translateY(-50%);
+    font-size: 0.8rem;
+    padding: 0 0.4rem;
+    color: transparent;
+    pointer-events: none;
+    z-index: 500;
+}
+
+.input-container span:before,
+.input-container span:after {
+    content: "";
+    position: absolute;
+    width: 10%;
+    height: 5px;
+    opacity: 0;
+    transition: 0.3s;
+    background-color: var(--bg-light);
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.input-container span:before {
+    left: 50%;
+}
+
+.input-container span:after {
+    right: 50%;
+}
+
+/* Icon on RIGHT */
+.input-icon-right {
+    position: absolute;
+    right: 1.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--primary-color);
+    font-size: 1.1rem;
+    pointer-events: none;
+    z-index: 1001;
+    transition: all 0.3s ease;
+}
+
+/* Focus state */
+.input-container.focus label,
+.input-container .input:focus ~ label {
+    top: 0;
+    transform: translateY(-50%);
+    left: 25px;
+    font-size: 0.75rem;
+    color: var(--primary-color);
+    background: white;
+    font-weight: 600;
+}
+
+.input-container.focus span:before,
+.input-container.focus span:after,
+.input-container .input:focus ~ span:before,
+.input-container .input:focus ~ span:after {
+    width: 50%;
+    opacity: 1;
+}
+
+.input-container.focus .input-icon-right,
+.input-container .input:focus ~ .input-icon-right {
+    color: var(--primary-color);
+}
+
+/* DARKTHEME FORM STYLES */
+.dark-theme .input {
+    background:  #1e1e1e; /* Dark background */
+    border-color: #444;   /* Dark Gray border */
+    color: #9ca3af;     /* Gray color */
+    transition: all 0.3s;
+}
+
+.dark-theme .input-container label {
+    color: #9ca3af !important;
+}
+
+/* Focus state (Violet/Primary) */
+/* This triggers when the input is clicked OR has the .focus class from JS */
+.dark-theme .input-container.focus .input,
+.dark-theme .input:focus {
+    border-color: #7c3aed; /* Violet border */
+    color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
+}
+
+.dark-theme .input-container.focus label,
+.dark-theme .input:focus ~ label {
+    background: #1e1e1e;
+    color: #7c3aed !important;
+}
+
+/* 3. Handle the Icons */
+.dark-theme .input-icon-right {
+    color: #9ca3af;
+}
+
+.dark-theme .input-container.focus .input-icon-right {
+    color: #7c3aed;
+}
+
+/* 4. Fix for select options in Dark Mode  */
+/* .dark-theme select.input option {
+    background-color: #1e1e1e;
+    color: #ffffff;
+} */
+
+/* Error state */
+.input-container.error .input {
+    border-color: var(--danger-color);
+}
+
+.input-container.error label {
+    color: var(--danger-color);
+}
+
+/* Error message */
+.field-error-message {
+    display: block;
+    color: #dc2626;
+    font-size: 0.8rem;
+    margin-top: 0.5rem;
+    padding: 0.5rem 1rem;
+    background-color: #fee2e2;
+    border: 1px solid #fecaca;
+    border-radius: 12px;
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==================== IMAGE UPLOAD ==================== */
+.image-upload-container {
+    grid-column: 1 / -1;
+}
+
+.upload-label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+}
+
+.upload-area {
+    border: 2px dashed var(--border-color);
+    border-radius: var(--border-radius-lg);
+    padding: 2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.upload-area:hover {
+    border-color: var(--primary-color);
+    background: rgba(124, 58, 237, 0.05);
+}
+
+.upload-icon {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.upload-text p {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.upload-text span {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.image-preview {
+    position: relative;
+    margin-top: 1rem;
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    max-width: 300px;
+}
+
+.image-preview img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.remove-image {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 32px;
+    height: 32px;
+    background: var(--danger-color);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.remove-image:hover {
+    background: #dc2626;
+    transform: scale(1.1);
+}
+
+/* ==================== FORM ACTIONS ==================== */
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+}
+
+.form-actions .btn {
+    min-width: 150px;
+}
+
+/* ==================== TIPS CARD ==================== */
+.tips-card {
+    background: var(--surface-color);
+    border-radius: var(--border-radius-lg);
+    padding: 1.5rem;
+    box-shadow: var(--box-shadow);
+    border-left: 4px solid var(--primary-color);
+}
+
+.tips-card h3 {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.tips-card ul {
+    list-style: none;
+    padding: 0;
+}
+
+.tips-card li {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.tips-card li:last-child {
+    border-bottom: none;
+}
+
+.tips-card strong {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 768px) {
+    .form-header {
+        padding: 1.5rem;
+    }
+
+    .header-left {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+    }
+
+    .form-card {
+        padding: 1.5rem;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions {
+        flex-direction: row;
+    }
+
+    .form-actions .btn {
+        width: 100%;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    /* .form-header {
+        flex-direction: column;
+    } */
+
+    .header-left {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .page-title {
+        font-size: 1.5rem;
+    }
+
+    .page-subtitle {
+        margin-left: 35px;
+    }
+
+    .form-card {
+        padding: 1rem;
+    }
+
+    .input {
+        font-size: 0.9rem;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 400px) {
+    .form-header {
+        flex-direction: column;
+    }
+
+    .header-left {
+        align-items: center;
+    }
+
+    .page-title {
+        font-size: 1.35rem;
+    }
+
+    .page-subtitle {
+        font-size: 0.90rem;
+        text-align: center;
+        margin-left: 30px;
+    }
+}

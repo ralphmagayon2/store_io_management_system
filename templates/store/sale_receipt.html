@@ -1,0 +1,155 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receipt #TNX-12345 Store.io</title>
+
+    <link rel="stylesheet" href="{% static 'fontawesome/css/all.min.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    {% comment %} Favicon Icon {% endcomment %}
+    <link rel="icon" href="{% static 'img/Store.io.png' %}" type="image/x-icon">
+    <link rel="stylesheet" href="{% static 'css/store/sale_receipt.css' %}">
+</head>
+<body>
+
+<div class="receipt-container">
+
+    {% comment %} Actions (Hide on print) {% endcomment %}
+    <div class="receipt-actions no-print">
+        <button class="btn btn-secondary">
+            <i class="fas fa-times"></i> Close
+        </button>
+        <button class="btn btn-primary" onclick="window.print()">
+            <i class="fas fa-print"></i> Print
+        </button>
+    </div>
+
+    {% comment %} Receipt Paper {% endcomment %}
+    <div class="receipt-paper">
+        {% comment %} Store Header {% endcomment %}
+        <div class="receipt-header">
+            <div class="store-logo">
+                <i class="fas fa-store"></i>
+            </div>
+            <h1 class="store-name">Store.io</h1>
+            <p class="store-info">123 Business Street, Manila Philippines</p>
+            <p class="store-info">Tel: (02) 1234-5678 | Email: info@store.io</p>
+        </div>
+
+        <div class="divider"></div>
+
+        {% comment %} Transaction Info {% endcomment %}
+        <div class="transaction-info">
+            <div class="info-row">
+                <span>Transaction ID:</span>
+                <strong>#TNX-12345</strong>
+            </div>
+            <div class="info-row">
+                <span>Date:</span>
+                <strong>Jan 20, 2026, 10:30 AM</strong>
+            </div>
+            <div class="info-row">
+                <span>Cashier:</span>
+                <strong>{{ user.username }}</strong>
+            </div>
+            <div class="info-row">
+                <span>Customer:</span>
+                <strong>John Doe</strong>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        {% comment %} Items {% endcomment %}
+        <table class="items-table">
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Qty</th>
+                    <th>Price</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Product A</td>
+                    <td>2</td>
+                    <td>₱299.00</td>
+                    <td>₱598.00</td>
+                </tr>
+                <tr>
+                    <td>Product B</td>
+                    <td>1</td>
+                    <td>₱299.00</td>
+                    <td>₱299.00</td>
+                </tr>
+                <tr>
+                    <td>Product C</td>
+                    <td>3</td>
+                    <td>₱150.00</td>
+                    <td>₱450.00</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="divider"></div>
+
+        {% comment %} Totals {% endcomment %}
+        <div class="totals-section">
+            <div class="total-row">
+                <span>Subtotal:</span>
+                <span>₱1,347.00</span>
+            </div>
+            <div class="total-row">
+                <span>Discount (10%):</span>
+                <span class="discount">-₱137.70</span>
+            </div>
+            <div class="total-row">
+                <span>Tax (12%):</span>
+                <span>₱145.48</span>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <div class="total-row grand-total">
+                <span>TOTAL:</span>
+                <span>₱1,357.78</span>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        {% comment %} Payment {% endcomment %}
+        <div class="payment-section">
+            <div class="info-row">
+                <span>Payment Method:</span>
+                <strong>Cash</strong>
+            </div>
+            <div class="info-row">
+                <span>Amount Paid:</span>
+                <strong>₱1,500.00</strong>
+            </div>
+            <div class="info-row">
+                <span>Change:</span>
+                <strong class="change">₱142.22</strong>
+            </div>
+        </div>
+
+        <div class="divider dashed"></div>
+
+        {% comment %} Footer {% endcomment %}
+        <div class="receipt-footer">
+            <p class="thank-you">Thank you for your purchase!</p>
+            <p class="footer-note">Please keep this receipt</p>
+            <p class="footer-note">Powered by Store.io</p>
+        </div>
+    </div>
+</div>
+
+<script src="{% static 'js/store/sale_receipt.js' %}"></script>
+    
+</body>
+</html>
